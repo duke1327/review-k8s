@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: review
 spec:
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: review
@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: review-app:1.1      # 4단계에서 1.1로 바꾼다
+          image: review-app:1.0      # 4단계에서 1.1로 바꾼다
           ports:
             - containerPort: 8080
           envFrom:                   # 1단계: 두 봉투의 값을 전부 환경 변수로
